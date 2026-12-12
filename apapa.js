@@ -14,8 +14,26 @@ buttons.forEach((button) => {
             catch {
                 display.value = "Error"
             }
+        } else if(value === "$") {
+            convert("USD")
+        } else if(value === "€") {
+            convert("EUR")
         } else {
             display.value += value
         }
     })
 })
+
+function convert(currency) {
+    const nachinka = display.value
+
+    fetch("https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json")
+     .then(response => response.json())
+     .then(json => {
+        const rate = json.find(item => item.cc === currency).rate
+
+        const result = nachinka / rate
+
+        display.value = result.toFixed(2)
+     })
+}
